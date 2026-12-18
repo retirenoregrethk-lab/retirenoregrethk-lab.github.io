@@ -77,7 +77,7 @@
         toolkit: "bio_hub_index",
         src: p.get("src") || "direct",
         post: p.get("post") || "",
-        user: p.get("user") || "",
+        user: p.get("user") || p.get("ref") || "",
         action: "page_view",
         detail: "Bio總入口",
         ts: new Date().toISOString()

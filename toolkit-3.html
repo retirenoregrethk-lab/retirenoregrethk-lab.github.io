@@ -253,10 +253,10 @@
   <script>
     const TRACKING_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz2eceJCexJL9DgVKf2bGlhs-aO_zsOq0h_cv8GTZQWXHYmhCCSs9MBGGKNRQnj4I4rRA/exec";
     const params = new URLSearchParams(window.location.search);
-    const TRACK = { toolkit: "TK3_Longevity_Calc", src: params.get("src") || "direct", post: params.get("post") || "", user: params.get("user") || "" };
+    const TRACK = { toolkit: "TK3_Longevity_Calc", src: params.get("src") || "direct", post: params.get("post") || "", user: params.get("user") || params.get("ref") || "" };
     if (TRACK.src !== "direct" || TRACK.post || TRACK.user) {
       document.getElementById("trackBanner").classList.remove("hidden");
-      document.getElementById("trackText").textContent = `來源：${TRACK.src}${TRACK.post ? " · " + TRACK.post : ""}${TRACK.user ? " · @" + TRACK.user : ""}`;
+      document.getElementById("trackText").textContent = `來源：${TRACK.src}${TRACK.post ? " · " + TRACK.post : ""}${params.get("user") ? " · @" + params.get("user") : (params.get("ref") ? " · #" + params.get("ref") : "")}`;
     }
     function logEvent(action, detail = "") {
       if (!TRACKING_WEBHOOK_URL) return;
