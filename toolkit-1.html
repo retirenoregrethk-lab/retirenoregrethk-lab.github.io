@@ -194,6 +194,12 @@
           <span id="resBadge" class="text-xs font-black px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">⚠️ 0 項待查</span>
         </div>
         <p id="resDesc" class="text-sm text-slate-300 leading-relaxed">喺上面點選你嘅實際情況，呢度會即時計出屬於 🟢 綠燈、🟡 黃燈定 🔴 紅燈，並幫你預填匿名速檢訊息。</p>
+        <div id="tk1SolveBox" class="mt-3.5 rounded-xl bg-[#08162B]/90 border border-[#FACC15]/35 p-3.5 text-xs text-slate-200 leading-relaxed space-y-1.5">
+          <div class="font-black text-[#FACC15]">💡 點選上面選項後，呢度會列出我哋免費幫你解決嘅 3 件事：</div>
+          <div>① 針對你待查嘅項目，逐條拆解條款魔鬼細節與實際限額</div>
+          <div>② 免費出返 1 份《1 頁客觀盲點與數字摘要》比你帶走慢慢睇</div>
+          <div>③ 如確實存在保障缺口，先客觀列明修補選項與預算對比，絕唔迫簽單</div>
+        </div>
         <div class="mt-4 pt-4 border-t border-slate-800 flex flex-col gap-2.5">
           <a id="ctaWa" onclick="logEvent('click_whatsapp')" href="https://wa.me/85293403970?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%80%8F%E9%81%8E%E3%80%8C%E9%80%80%E4%BC%91%E5%94%94%E5%BE%8C%E6%82%94%E3%80%8D%E5%81%9A%E5%B7%A5%E5%85%B7%E5%8C%851%E5%85%8D%E8%B2%BB%E9%81%AE%E5%90%8D%E7%9B%B2%E9%BB%9E%E9%80%9F%E6%AA%A2" target="_blank" rel="noopener" class="w-full py-3 rounded-full bg-emerald-500 text-[#052E16] font-black text-center text-sm">
             📱 一鍵帶結果去 WhatsApp 免費速檢
@@ -232,7 +238,9 @@
     }
     logEvent("page_open");
 
+    let mpfMode = "after";
     function selectMpf(mode) {
+      mpfMode = mode;
       logEvent("mpf_switch", mode);
       document.getElementById("mpfAfter").classList.toggle("hidden", mode !== "after");
       document.getElementById("mpfBefore").classList.toggle("hidden", mode !== "before");
@@ -242,6 +250,7 @@
       document.getElementById("btnBefore").className = mode === "before"
         ? "py-2.5 px-3 rounded-full text-xs font-black bg-[#FACC15] text-[#08162B] transition"
         : "py-2.5 px-3 rounded-full text-xs font-bold text-slate-300 transition";
+      if (typeof render === "function") calc();
     }
 
     const ITEMS = [
@@ -307,8 +316,20 @@
         title.textContent = "🔴 紅燈｜高危盲區，宜及早梳理";
         desc.textContent = `有 ${warns} 項待查！多數屬長期未檢視舊組合或臨近 45–55 歲核保關鍵期，宜趁身體健康及早做免費遮名速檢。`;
       }
+      const warnNames = ITEMS.filter((_, i) => st[i] === "warn").map(it => it.t.replace(/^\d+\.\s*/, ""));
+      const mpfTxt = mpfMode === "after" ? "2025.5.1或之後入職" : "2025.5.1之前入職";
+      const topWarnTxt = warnNames.length ? warnNames.slice(0, 3).join("、") + (warnNames.length > 3 ? ` 等${warnNames.length}項` : "") : "暫無待查";
+      document.getElementById("tk1SolveBox").innerHTML = warnNames.length === 0
+        ? `<div class="font-black text-emerald-300">✅ 你現有架構好穩陣！我哋依然可以免費幫你做 3 件事：</div>
+           <div>① 確認你（${mpfTxt}）嘅強積金全自由行整合與收費比率有冇優化空間</div>
+           <div>② 核實舊醫保喺 65–85 歲續保保費與醫療通脹對齊程度</div>
+           <div>③ 送你 1 份《1 頁客觀對數摘要》，留作每年覆檢基準</div>`
+        : `<div class="font-black text-[#FACC15]">💡 針對你今次結果（待查：${topWarnTxt}），我哋免費幫你解決 3 件事：</div>
+           <div>① 逐項拆解「${topWarnTxt}」背後條款魔鬼細節與真實賠償上限</div>
+           <div>② 免費出返 1 份《1 頁強積金＋舊單盲點摘要》比你帶走慢慢睇</div>
+           <div>③ 如有確實缺口，客觀列明修補選項與預算對比，絕唔主動硬銷</div>`;
       const tag = [TRACK.post ? `來源:${TRACK.post}` : "", TRACK.user ? `IG:@${TRACK.user}` : ""].filter(Boolean).join("｜");
-      const msg = encodeURIComponent(`你好，我完成咗「退休唔後悔」工具包1自我檢視（結果：${label}，${warns}項待查${tag ? "｜" + tag : ""}），想做免費遮名盲點速檢。`);
+      const msg = encodeURIComponent(`你好，我完成咗「退休唔後悔」工具包1自我檢視（${mpfTxt}｜${label}｜待查：${topWarnTxt}${tag ? "｜" + tag : ""}），想遮名問下舊單及強積金盲點。`);
       const url = `https://wa.me/85293403970?text=${msg}`;
       document.getElementById("ctaWa").href = url;
       document.getElementById("stickyWa").href = url;

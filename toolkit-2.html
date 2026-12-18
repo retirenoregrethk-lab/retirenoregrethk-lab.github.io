@@ -108,6 +108,15 @@
           <div id="t2Result" class="bg-white border-2 border-[#111315] rounded-2xl p-4 mb-6">
             <div id="t2ResTitle" class="text-base font-black">點選上面 5 項即出防線評級</div>
             <p id="t2ResDesc" class="text-xs text-slate-600 mt-1 leading-relaxed">會即時話你知邊個位置要優先補漏，並自動帶入匿名速檢訊息。</p>
+            <div id="tk2SolveBox" class="mt-3 rounded-xl bg-slate-100 border border-slate-300 p-3 text-xs text-slate-700 leading-relaxed space-y-1">
+              <div class="font-black text-[#111315]">💡 針對你家庭狀況，我哋幫你解決嘅 3 件事：</div>
+              <div>① 釐清保單受益人、獨立備用金與家庭保障分配盲點</div>
+              <div>② 免費出返 1 份《1 頁客觀傳承與保障架構摘要》比你帶走參考</div>
+              <div>③ 明確劃分保單／現金流安排，並說明邊幾步要交由執業律師處理</div>
+            </div>
+            <a id="ctaWa2" onclick="logEvent('cta_wa2')" href="https://wa.me/85293403970?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E9%80%8F%E9%81%8E%E3%80%8C%E9%80%80%E4%BC%91%E5%94%94%E5%BE%8C%E6%82%94%E3%80%8D%E9%87%90%E6%B8%85%E5%82%B3%E6%89%BF%E8%B3%87%E7%94%A2%E5%88%86%E9%85%8D%E8%88%87%E4%BF%9D%E5%96%AE%E5%8F%97%E7%9B%8A%E4%BA%BA%E5%AE%89%E6%8E%92" target="_blank" rel="noopener" class="mt-3 block w-full py-2.5 rounded-xl bg-emerald-600 text-white text-center font-black text-xs">
+              📱 一鍵帶模擬結果去 WhatsApp 釐清傳承與保單架構盲點 →
+            </a>
           </div>
 
           <div class="text-sm font-black text-[#111315] mb-2.5">3 步補漏優先次序（清晰劃清專業分工）</div>
@@ -179,7 +188,10 @@
         d: "根據香港《無遺囑者遺產條例》第 4(9) 條，若單身人士離世時冇配偶、冇子女、冇父母及任何法定親屬，所有遺產將列作<strong>「無主財物」全數歸香港特區政府所有</strong>！單身人士更應提早立平安紙及持久授權書。"
       }
     };
+    let capId = 1;
+    const CAP_LABELS = {1:"已婚冇子女父母在世", 2:"已婚有子女", 3:"已婚冇子女有兄弟姊妹", 4:"已婚無父母無兄弟姊妹", 5:"單身離婚有或無子女", 6:"單身無任何法定親屬"};
     function showCap(id) {
+      capId = id;
       logEvent("cap73_sim", String(id));
       [1,2,3,4,5,6].forEach(k => {
         document.getElementById("capBtn"+k).className = k === id
@@ -193,10 +205,11 @@
       bL.style.width = c.lw; bL.textContent = c.l; bL.style.display = c.lw === "0%" ? "none" : "flex";
       bR.style.width = c.rw; bR.textContent = c.r; bR.style.display = c.rw === "0%" ? "none" : "flex";
       document.getElementById("capDetail").innerHTML = c.d;
+      if (typeof renderAudit === "function") updateT2Links();
     }
 
     const SCENARIOS = [
-      { t: "1. 幫仔女比首期買樓（防離婚分產）", b: "口頭過數 200 萬冇寫明「借貸」定「送贈」，日後仔女一旦離婚，物業有機會納入婚姻資產池被分走一半。事前應諮詢執業律師了解書面借貸協議／業權安排。" },
+      { t: "1. 幫仔女比首期買樓（防離婚分產）", b: "口頭過數 200 萬冇寫明「借貸」定「送贈」，日後仔女一但離婚，物業有機會納入婚姻資產池被分走一半。事前應諮詢執業律師了解書面借貸協議／業權安排。" },
       { t: "2. 再婚家庭財產分配（自動撤銷舊遺囑！）", b: "根據香港《遺囑條例》，<strong>結婚（包括再婚）會自動撤銷婚前舊遺囑</strong>（除非遺囑明文預期該次婚姻）！再婚後必須即時重立遺囑並分流資產。" },
       { t: "3. 做生意／做擔保人（5 年追溯期紅線）", b: "臨急轉樓比另一半隨時失效！香港《破產條例》（第 6 章第 49–50 條）設 <strong>5 年低價轉讓追溯期</strong>，《物業轉易及財產條例》（第 219 章第 60 條）對意圖詐騙債權人處置更無時間限制。必須於零債務危機時及早分開家庭與商業風險。" },
       { t: "4. 海外磚頭遺產稅（英國最高 40% 先交稅後承辦）", b: "香港自 2006 年取消遺產稅，但英國等海外物業超免稅額最高面臨 <strong>40% 遺產稅</strong>，且多規定「先交稅、後承辦」！子女冇流動現金隨時迫借高息或平賣物業。" },
@@ -241,8 +254,26 @@
       let lbl = warns <= 1 ? "綠燈" : (warns <= 3 ? "黃燈" : "紅燈");
       t.textContent = warns <= 1 ? "🟢 綠燈｜傳承防線清晰" : (warns <= 3 ? `🟡 黃燈｜有 ${warns} 個防線缺口` : `🔴 紅燈｜有 ${warns} 個高危漏洞`);
       d.textContent = warns <= 1 ? "你對家庭資產架構掌握得好好，每年覆核一次受益人同業權即可。" : "建議先用 2 分鐘匿名「架構盲點速檢」排清補漏先後次序，再委聘律師／稅務師逐項落實。";
+      const shortNames = ["物業業權與平安紙", "平分物業真公平", "獨立備用金防凍結", "持久授權書安排", "保單受益人與信託"];
+      const warnItems = shortNames.filter((_, i) => ast[i] === "warn");
+      const warnTxt = warnItems.length ? warnItems.join("、") : "暫無待查";
+      document.getElementById("tk2SolveBox").innerHTML = warnItems.length === 0
+        ? `<div class="font-black text-teal-800">✅ 你嘅傳承結構好穩陣！我哋依然可以幫你做 3 件事：</div>
+           <div>① 覆核保單受益人指定同應急流動金比例有冇潛在斷層</div>
+           <div>② 出返 1 份《1 頁傳承與保障架構對照摘要》比你留底</div>
+           <div>③ 確認邊部分經保單即可處理、邊部分配合執業律師定期覆檢</div>`
+        : `<div class="font-black text-[#111315]">💡 針對你待查嘅「${warnTxt}」，我哋幫你解決 3 件事：</div>
+           <div>① 逐項釐清「${warnTxt}」點樣影響家人即時動用資金與賠償分配</div>
+           <div>② 免費出返 1 份《1 頁傳承與保單架構摘要》比你同家人／律師溝通</div>
+           <div>③ 講清保單架構配合做法，並明確列出須由執業律師／稅務師執行嘅步驟</div>`;
+      updateT2Links(lbl, warnTxt);
+    }
+    function updateT2Links(lbl = "未評級", warnTxt = "了解架構") {
       const tag = [TRACK.post ? `來源:${TRACK.post}` : "", TRACK.user ? `IG:@${TRACK.user}` : ""].filter(Boolean).join("｜");
-      document.getElementById("stickyWa").href = `https://wa.me/85293403970?text=${encodeURIComponent(`你好，我完成咗「退休唔後悔」工具包2自我檢視（${lbl}，${warns}項待查${tag ? "｜" + tag : ""}），想做匿名架構盲點速檢。`)}`;
+      const famTxt = CAP_LABELS[capId] || "已婚冇子女父母在世";
+      const url = `https://wa.me/85293403970?text=${encodeURIComponent(`你好，我用咗工具包2（模擬情況：${famTxt}｜結果：${lbl}｜待查：${warnTxt}${tag ? "｜" + tag : ""}），想遮名釐清傳承資產分配同保單結構。`)}`;
+      document.getElementById("stickyWa").href = url;
+      document.getElementById("ctaWa2").href = url;
     }
     function markA(i, v) { ast[i] = ast[i] === v ? undefined : v; logEvent("t2_mark", `${i+1}:${v}`); renderAudit(); }
     renderSc();

@@ -215,6 +215,15 @@
             高危見底區！建議趁仍在職有現金流時，盡快做一次精準匿名壓力測試。
           </p>
         </div>
+        <div id="tk3SolveBox" class="mt-3 rounded-2xl bg-white/90 border border-sky-200 p-4 text-xs text-slate-700 leading-relaxed space-y-1.5">
+          <div class="font-black text-[#0B2545]">💡 針對你試算嘅數字，我哋免費幫你解決嘅 3 件事：</div>
+          <div>① 精準試算你 65 至 85 歲退休現金流與醫療通脹缺口</div>
+          <div>② 核對你現有舊醫療單限額同 65 歲後續保保費負擔能力</div>
+          <div>③ 出返 1 頁《個人化長壽醫療現金流摘要》比你帶走慢慢諗</div>
+        </div>
+        <a id="ctaWa3" onclick="logEvent('cta_wa3')" href="https://wa.me/85293403970" target="_blank" rel="noopener" class="mt-3 block w-full py-3 rounded-full bg-emerald-600 text-white text-center font-black text-xs shadow">
+          📱 一鍵帶住你剛才計出嘅數字去 WhatsApp 免費覆核 →
+        </a>
       </div>
     </section>
 
@@ -350,9 +359,21 @@
         gDesc.textContent = "高危見底區！建議趁仍在職有現金流時，盡快做一次精準匿名壓力測試。";
       }
 
+      const gapTxt = (g <= 0 && c > 0) ? `盈餘${Math.abs(g)}萬` : (c === 0 ? `醫療緩衝未計・總缺口${g}萬` : `缺口${g}萬`);
+      document.getElementById("tk3SolveBox").innerHTML = (g <= 0 && c > 0)
+        ? `<div class="font-black text-emerald-800">✅ 按你目前參數有盈餘 ${Math.abs(g).toLocaleString()} 萬！我哋免費幫你鞏固 3 件事：</div>
+           <div>① 壓力覆核實際醫療通脹同出院後長期護理現金流有冇低估</div>
+           <div>② 核對現有醫保喺 65–85 歲續保保費與標靶藥保障係咪足夠</div>
+           <div>③ 出返 1 頁《退休現金流與醫療保障對齊摘要》比你帶走參考</div>`
+        : `<div class="font-black text-[#0B2545]">💡 計出「${gapTxt}」，我哋免費幫你解決嘅 3 件事：</div>
+           <div>① 逐項試算點樣用醫療保障鎖死大病上限，唔使燒乾 ${e.toLocaleString()} 萬儲蓄</div>
+           <div>② 核對你現有舊醫療單限額、強積金配置及 65 歲後續保保費曲線</div>
+           <div>③ 免費出返 1 頁《個人化補救方案對比摘要》比你慢慢決定，絕唔硬銷</div>`;
       const tag = [TRACK.post ? `來源:${TRACK.post}` : "", TRACK.user ? `IG:@${TRACK.user}` : ""].filter(Boolean).join("｜");
-      const msg = encodeURIComponent(`你好，我喺「退休唔後悔」做咗85歲壓力測試（結果：${lbl}，預算缺口約${g > 0 ? g + '萬' : '0萬'}${tag ? "｜" + tag : ""}），想做免費匿名測算。`);
-      document.getElementById("stickyWa").href = `https://wa.me/85293403970?text=${msg}`;
+      const msg = encodeURIComponent(`你好，我喺工具包3做咗85歲壓力測試（月使${a}萬｜醫療緩衝${c}萬｜儲蓄${e}萬｜被動收入${f}萬｜結果：${lbl}・${gapTxt}${tag ? "｜" + tag : ""}），想免費覆核點樣試算同補齊退休現金流。`);
+      const waUrl = `https://wa.me/85293403970?text=${msg}`;
+      document.getElementById("stickyWa").href = waUrl;
+      document.getElementById("ctaWa3").href = waUrl;
     }
     recalc();
   </script>
