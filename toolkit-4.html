@@ -127,7 +127,7 @@
     const TRACK = { toolkit: "TK4_Real_Cases", src: params.get("src") || "direct", post: params.get("post") || "", user: params.get("user") || params.get("ref") || "" };
     if (TRACK.src !== "direct" || TRACK.post || TRACK.user) {
       document.getElementById("trackBanner").classList.remove("hidden");
-      document.getElementById("trackText").textContent = `來源：${TRACK.src}${TRACK.post ? " · " + TRACK.post : ""}${params.get("user") ? " · @" + params.get("user") : (params.get("ref") ? " · #" + params.get("ref") : "")}`;
+      const _pfx = TRACK.src.startsWith("coldmail") ? "歡迎 The Miracle Practice 讀者 · 已自動啟用免費互動試算" : `來源：${TRACK.src}${TRACK.post ? " · " + TRACK.post : ""}`; document.getElementById("trackText").textContent = `${_pfx}${params.get("user") ? " · @" + params.get("user") : (params.get("ref") ? " · #" + params.get("ref") : "")}`;
     }
     function logEvent(action, detail = "") {
       if (!TRACKING_WEBHOOK_URL) return;

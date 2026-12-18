@@ -166,6 +166,11 @@
     <section class="px-6 pt-1 pb-8" id="calcSection">
       <div class="text-xs font-black tracking-widest text-sky-700 mb-1">第三步 · 真實互動壓力測試計數機</div>
       <h2 class="text-xl font-black mb-1">3 分鐘「活到 85 歲」現金流計算</h2>
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-white/80 border border-sky-200 mb-3">
+        <button id="tabRetire" onclick="switchCalcMode('retire')" class="py-2 rounded-full text-xs font-black bg-[#0B2545] text-white">模式 A：65→85 歲退休</button>
+        <button id="tabCareer" onclick="switchCalcMode('career')" class="py-2 rounded-full text-xs font-bold text-slate-600">模式 B：在職停工 12 個月</button>
+      </div>
+      <div id="modeRetireWrap">
       <p class="text-xs text-slate-600 mb-4">拉動滑桿輸入你嘅預算（單位：萬港元），即時自動計出 65 至 85 歲（20 年）財務缺口：</p>
 
       <div class="ice-glass rounded-3xl p-5 space-y-5 shadow-md">
@@ -202,7 +207,7 @@
             <span id="valF" class="text-base font-black text-emerald-700">200 萬</span>
           </div>
           <input id="inF" type="range" min="0" max="1500" step="50" value="200" oninput="recalc()" class="w-full" />
-          <div class="text-[11px] text-slate-500 mt-0.5">收租淨額／收息資產／年金（留意係咪跑輸 9.9% 醫療通脹）</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">收租淨額／收息資產／年金（留意係咪跑輸 9.9%–10.4% 醫療通脹）</div>
         </div>
 
         <div id="gCard" class="rounded-2xl p-4 bg-rose-50 border-2 border-rose-400">
@@ -225,6 +230,47 @@
           📱 一鍵帶住你剛才計出嘅數字去 WhatsApp 免費覆核 →
         </a>
       </div>
+      </div>
+
+      <div id="modeCareerWrap" class="hidden">
+        <p class="text-xs text-slate-600 mb-4">轉工空窗或大病休養時，公司團保唔賠收入中斷！拉動滑桿即計在職 12 個月「手停口停」抗風險缺口（與 B2 清單公式同步）：</p>
+        <div class="ice-glass rounded-3xl p-5 space-y-4 shadow-md">
+          <div>
+            <div class="flex justify-between items-baseline mb-1">
+              <label class="text-xs font-black text-[#0B2545]">A. 每月固定生活開支（供樓／家用／保費）</label>
+              <span id="cValA" class="text-base font-black text-sky-700">3.5 萬 / 月</span>
+            </div>
+            <input id="cInA" type="range" min="1" max="12" step="0.5" value="3.5" oninput="recalcCareer()" class="w-full" />
+            <div class="text-[11px] text-slate-500 mt-0.5">→ B. 停工 12 個月基本生活資金：<strong id="cValB" class="text-[#0B2545]">42 萬港元</strong></div>
+          </div>
+          <div>
+            <div class="flex justify-between items-baseline mb-1">
+              <label class="text-xs font-black text-[#0B2545]">C. 自費標靶藥／私家手術差額緩衝</label>
+              <span id="cValC" class="text-base font-black text-sky-700">40 萬</span>
+            </div>
+            <input id="cInC" type="range" min="20" max="100" step="5" value="40" oninput="recalcCareer()" class="w-full" />
+            <div class="text-[11px] text-slate-500 mt-0.5">香港一般參考預留：30 萬 – 60 萬港元（總目標 D：<strong id="cValD" class="text-[#0B2545]">82 萬</strong>）</div>
+          </div>
+          <div>
+            <div class="flex justify-between items-baseline mb-1">
+              <label class="text-xs font-black text-[#0B2545]">E. 現有應急儲備 ＋ 個人危疾保額（不計團保）</label>
+              <span id="cValE" class="text-base font-black text-emerald-700">45 萬</span>
+            </div>
+            <input id="cInE" type="range" min="0" max="200" step="5" value="45" oninput="recalcCareer()" class="w-full" />
+          </div>
+          <div id="cCard" class="rounded-2xl p-4 bg-rose-50 border-2 border-rose-400">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-slate-600">F. 在職抗風險財務缺口（D − E）</span>
+              <span id="cLight" class="text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-600 text-white">🔴 存在缺口</span>
+            </div>
+            <div id="cValF" class="text-3xl font-black text-rose-600 mt-1">缺口 37 萬港元</div>
+            <p id="cDesc" class="text-xs text-slate-700 mt-1.5 leading-relaxed">建議補足 12 個月停工現金流＋高墊底費 VHIS 接駁，防轉工或休養期間手停口停。</p>
+          </div>
+          <a id="ctaWa3Career" onclick="logEvent('cta_wa3_career')" href="https://wa.me/85293403970" target="_blank" rel="noopener" class="block w-full py-3 rounded-full bg-emerald-600 text-white text-center font-black text-xs shadow">
+            📱 一鍵帶住「在職 12 個月缺口」去 WhatsApp 免費覆核 →
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- 5. DEATH CROSS WARNING -->
@@ -232,7 +278,7 @@
       <div class="border-l-4 border-rose-500 bg-white/85 p-4 rounded-r-2xl mb-5">
         <div class="text-sm font-black text-rose-700 mb-1">🚨 計清楚「死亡交叉」警號</div>
         <p class="text-xs text-slate-700 leading-relaxed">
-          如果收息股／收租回報每年 4–5%，但香港醫療雜費每年升 <strong>9.9%</strong>，第 10 年後醫療費會由「佔被動收入 10%」急速膨脹至「吞噬 30–50% 現金流」，單靠高息資產唔轉移大病風險極容易見底。
+          如果收息股／收租回報每年 4–5%，但香港醫療雜費每年升 <strong>9.9%–10.4%</strong>（4 年累升 +47%），第 10 年後醫療費會由「佔被動收入 10%」急速膨脹至「吞噬 30–50% 現金流」，單靠高息資產唔轉移大病風險極容易見底。
         </p>
       </div>
 
@@ -256,7 +302,7 @@
     const TRACK = { toolkit: "TK3_Longevity_Calc", src: params.get("src") || "direct", post: params.get("post") || "", user: params.get("user") || params.get("ref") || "" };
     if (TRACK.src !== "direct" || TRACK.post || TRACK.user) {
       document.getElementById("trackBanner").classList.remove("hidden");
-      document.getElementById("trackText").textContent = `來源：${TRACK.src}${TRACK.post ? " · " + TRACK.post : ""}${params.get("user") ? " · @" + params.get("user") : (params.get("ref") ? " · #" + params.get("ref") : "")}`;
+      const _pfx = TRACK.src.startsWith("coldmail") ? "歡迎 The Miracle Practice 讀者 · 已自動啟用免費互動試算" : `來源：${TRACK.src}${TRACK.post ? " · " + TRACK.post : ""}`; document.getElementById("trackText").textContent = `${_pfx}${params.get("user") ? " · @" + params.get("user") : (params.get("ref") ? " · #" + params.get("ref") : "")}`;
     }
     function logEvent(action, detail = "") {
       if (!TRACKING_WEBHOOK_URL) return;
@@ -283,7 +329,7 @@
       {
         tag: "開支 04", cost: "每年 2 萬 – 9 萬+", title: "65–85 歲醫保續保保費",
         ex: "高端全數賠償醫保喺 40 歲年費約數千至萬多元，到 65 歲可升至約 2–4 萬港元／年，75–85 歲更可達 5–9 萬港元／年（視乎計劃及墊底費），夫婦二人 20 年單計保費動輒過百萬。",
-        blind: "65 歲拎兩三球強積金一筆過退休，唔計年齡＋9.9% 醫療通脹隨時 10–15 年見底。"
+        blind: "65 歲拎兩三球強積金一筆過退休，唔計年齡＋9.9%–10.4% 醫療通脹隨時 10–15 年見底。"
       }
     ];
     function showBill(idx) {
@@ -375,7 +421,46 @@
       document.getElementById("stickyWa").href = waUrl;
       document.getElementById("ctaWa3").href = waUrl;
     }
+    function switchCalcMode(m) {
+      logEvent("calc_mode", m);
+      document.getElementById("modeRetireWrap").classList.toggle("hidden", m !== "retire");
+      document.getElementById("modeCareerWrap").classList.toggle("hidden", m !== "career");
+      document.getElementById("tabRetire").className = m === "retire" ? "py-2 rounded-full text-xs font-black bg-[#0B2545] text-white" : "py-2 rounded-full text-xs font-bold text-slate-600";
+      document.getElementById("tabCareer").className = m === "career" ? "py-2 rounded-full text-xs font-black bg-[#0B2545] text-white" : "py-2 rounded-full text-xs font-bold text-slate-600";
+    }
+    function recalcCareer() {
+      const a = parseFloat(document.getElementById("cInA").value);
+      const c = parseFloat(document.getElementById("cInC").value);
+      const e = parseFloat(document.getElementById("cInE").value);
+      const b = Math.round(a * 12);
+      const d = b + c;
+      const f = d - e;
+      document.getElementById("cValA").textContent = `${a} 萬 / 月`;
+      document.getElementById("cValB").textContent = `${b} 萬港元`;
+      document.getElementById("cValC").textContent = `${c} 萬`;
+      document.getElementById("cValD").textContent = `${d} 萬`;
+      document.getElementById("cValE").textContent = `${e} 萬`;
+      const card = document.getElementById("cCard"), light = document.getElementById("cLight"), valF = document.getElementById("cValF"), desc = document.getElementById("cDesc");
+      if (f <= 0) {
+        card.className = "rounded-2xl p-4 bg-emerald-50 border-2 border-emerald-500";
+        light.className = "text-xs font-black px-2.5 py-0.5 rounded-full bg-emerald-600 text-white";
+        light.textContent = "🟢 綠燈充裕";
+        valF.className = "text-3xl font-black text-emerald-700 mt-1";
+        valF.textContent = `盈餘 ${Math.abs(f)} 萬港元`;
+        desc.textContent = "在職應急安全網覆蓋 12 個月停工及藥費緩衝！記住定期核對轉工斷保空窗。";
+      } else {
+        card.className = "rounded-2xl p-4 bg-rose-50 border-2 border-rose-400";
+        light.className = "text-xs font-black px-2.5 py-0.5 rounded-full bg-rose-600 text-white";
+        light.textContent = "🔴 存在缺口";
+        valF.className = "text-3xl font-black text-rose-600 mt-1";
+        valF.textContent = `缺口 ${f} 萬港元`;
+        desc.textContent = "建議補足 12 個月停工現金流＋高墊底費 VHIS 接駁，防轉工或休養期間手停口停。";
+      }
+      const msg = encodeURIComponent(`你好，我喺工具包3計咗在職12個月手停口停缺口（月開支${a}萬｜藥費緩衝${c}萬｜現有儲備危疾${e}萬｜${f <= 0 ? "盈餘" + Math.abs(f) : "缺口" + f}萬），想免費覆核點樣補齊轉工及抗風險缺口。`);
+      document.getElementById("ctaWa3Career").href = `https://wa.me/85293403970?text=${msg}`;
+    }
     recalc();
+    recalcCareer();
   </script>
 </body>
 </html>

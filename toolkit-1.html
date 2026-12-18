@@ -4,7 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>工具包 1｜12.21 強積金全自由行 × 醫療保單 8 大盲點 — 退休唔後悔｜香港退休規劃研究室</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com">
+    function recalcOp() {
+      const v = Number(document.getElementById("opVisits").value);
+      const mkt = v * 600;
+      const save = Math.max(0, Math.round(mkt * 0.5 - 198.2));
+      document.getElementById("opVal").textContent = `${v} 次 / 年`;
+      document.getElementById("opMarket").textContent = `HK$${mkt.toLocaleString()}`;
+      document.getElementById("opSave").textContent = `約 HK$${save.toLocaleString()}`;
+    }
+    recalcOp();
+  </script>
   <style>
     html { scroll-behavior: smooth; }
     body { background: #050E1D; color: #F8FAFC; }
@@ -160,6 +170,30 @@
       </div>
     </section>
 
+    <!-- 3B. EVERYDAY OUTPATIENT SAVINGS WIDGET (#08) -->
+    <section class="px-6 pt-7 pb-7 border-b border-slate-800">
+      <div class="text-xs font-black tracking-widest text-[#FACC15] mb-1.5">02B · 日常門診慳錢折算（醫療卡 vs 自費）</div>
+      <h2 class="text-lg font-black text-white mb-1">洗牙、物理治療、中醫睇幾次先回本？</h2>
+      <p class="text-xs text-slate-300 mb-4">拉動你每年自費或公司團保唔包嘅門診次數，即時對比 1,200+ 醫療折扣網絡（年費約 HK$198.2）估計慳返幾多：</p>
+      <div class="bg-[#0B2545]/80 border border-slate-700 rounded-2xl p-4 space-y-3">
+        <div>
+          <div class="flex justify-between text-xs font-bold mb-1"><span>每年洗牙／普通科／中醫／物理治療總次數</span><span id="opVal" class="text-[#FACC15] font-black">6 次 / 年</span></div>
+          <input id="opVisits" type="range" min="1" max="20" step="1" value="6" oninput="recalcOp()" class="w-full accent-[#FACC15]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 text-center">
+          <div class="rounded-xl bg-slate-900/90 p-3 border border-slate-700">
+            <div class="text-[11px] text-slate-400">一般市價自費約</div>
+            <div id="opMarket" class="text-base font-black text-rose-400 mt-0.5">HK$3,600</div>
+          </div>
+          <div class="rounded-xl bg-emerald-950/60 p-3 border border-emerald-500/40">
+            <div class="text-[11px] text-emerald-300">半價網絡估計年慳</div>
+            <div id="opSave" class="text-base font-black text-emerald-400 mt-0.5">約 HK$1,602</div>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400">按每次平均 HK$600 診金／療程、最高半價折扣扣除約 HK$198.2 年費估算（實際折扣視乎診所項目）。</div>
+      </div>
+    </section>
+
     <!-- 4. ALL 12 ITEMS FULLY EXPANDED (NO 收起 BUTTONS) -->
     <section class="px-6 pt-8 pb-8 border-b border-slate-800">
       <div class="flex items-end justify-between gap-2 mb-2">
@@ -230,7 +264,7 @@
     const TRACK = { toolkit: "TK1_MPF_Policy", src: params.get("src") || "direct", post: params.get("post") || "", user: params.get("user") || params.get("ref") || "" };
     if (TRACK.src !== "direct" || TRACK.post || TRACK.user) {
       document.getElementById("trackBanner").classList.remove("hidden");
-      document.getElementById("trackText").textContent = `來源：${TRACK.src}${TRACK.post ? " · " + TRACK.post : ""}${params.get("user") ? " · @" + params.get("user") : (params.get("ref") ? " · #" + params.get("ref") : "")}`;
+      const _pfx = TRACK.src.startsWith("coldmail") ? "歡迎 The Miracle Practice 讀者 · 已自動啟用免費互動試算" : `來源：${TRACK.src}${TRACK.post ? " · " + TRACK.post : ""}`; document.getElementById("trackText").textContent = `${_pfx}${params.get("user") ? " · @" + params.get("user") : (params.get("ref") ? " · #" + params.get("ref") : "")}`;
     }
     function logEvent(action, detail = "") {
       if (!TRACKING_WEBHOOK_URL) return;

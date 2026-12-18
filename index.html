@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>退休唔後悔｜香港退休規劃研究室 — 4 大互動自我檢視工具包（2027）</title>
+  <title>退休唔後悔｜香港退休規劃研究室 — 5 大互動自我檢視工具包（2027）</title>
   <meta name="description" content="退休唔後悔｜香港退休規劃研究室：免費香港強積金全自由行、醫療保單盲點、資產傳承（第73章無遺囑模擬器）及85歲退休醫療壓力測試互動工具包。" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#060F1E] text-slate-100 antialiased min-h-screen">
   <main class="max-w-[460px] mx-auto px-5 pt-8 pb-16">
+    <div id="coBrandBanner" class="hidden mb-4 rounded-xl bg-[#0B1C36] border border-[#FACC15]/50 px-3.5 py-2 text-[11px] text-[#FACC15] font-bold flex items-center justify-between"><span>歡迎 The Miracle Practice 讀者 · 已自動啟用免費互動試算</span><span class="text-emerald-400">● LIVE</span></div>
     <div class="flex items-center justify-between gap-3 mb-7">
       <div>
         <div class="text-xs font-black text-[#FACC15] tracking-widest">2027 互動工具庫</div>
@@ -19,7 +20,7 @@
 
     <h1 class="text-2xl font-black leading-snug mb-2">免費互動自我檢視工具包</h1>
     <p class="text-xs text-[#FACC15] font-bold leading-relaxed mb-1.5">專幫香港人解決：① 拆解條款魔鬼細節 ② 試算退休現金流 ③ 釐清傳承資產分配</p>
-    <p class="text-xs text-slate-300 leading-relaxed mb-6">📋 整理咗 4 份免費自我檢視清單比你自己對數，亦歡迎隨時遮名問下舊單盲點：</p>
+    <p class="text-xs text-slate-300 leading-relaxed mb-6">📋 整理咗 5 份免費互動工具比你自己對數，亦歡迎隨時遮名問下舊單盲點：</p>
 
     <div class="space-y-3.5">
       <a data-slug="toolkit-1.html" href="toolkit-1.html" class="tk-link block rounded-2xl p-4 bg-[#0B1C36] border border-amber-400/40 hover:border-amber-400 transition">
@@ -44,6 +45,12 @@
         <div class="text-[11px] font-black text-[#E2B8A8]">王牌工具包 04 · 真實中伏檔案室</div>
         <div class="text-base font-black mt-1">香港人 10 大真實中伏案例集 ＋ 自我檢視 10 問</div>
         <div class="text-xs text-[#E8D8DF] mt-1">儲蓄單 3 步冷靜計數 ＋ 10 題即時評分診斷 →</div>
+      </a>
+
+      <a data-slug="toolkit-5.html" href="toolkit-5.html" class="tk-link block rounded-2xl p-4 bg-gradient-to-br from-[#0F2C52] to-[#08162B] text-white border-2 border-[#FACC15]/70 transition">
+        <div class="text-[11px] font-black text-[#FACC15]">王牌工具包 05 · 3.31 扣稅三寶</div>
+        <div class="text-base font-black mt-1">扣稅三寶實時慳稅計數機</div>
+        <div class="text-xs text-slate-200 mt-1">輸入年入息與家人人數，30 秒計出尚餘 HK$68,000+ 法定扣稅慳稅額 →</div>
       </a>
     </div>
 
@@ -73,6 +80,7 @@
     const TRACKING_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz2eceJCexJL9DgVKf2bGlhs-aO_zsOq0h_cv8GTZQWXHYmhCCSs9MBGGKNRQnj4I4rRA/exec";
     (function() {
       const p = new URLSearchParams(window.location.search);
+      if ((p.get("src") || "").startsWith("coldmail")) { document.getElementById("coBrandBanner").classList.remove("hidden"); }
       const payload = {
         toolkit: "bio_hub_index",
         src: p.get("src") || "direct",
