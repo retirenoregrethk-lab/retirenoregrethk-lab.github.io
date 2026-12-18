@@ -3,18 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>工具包 1｜12.21 強積金全自由行 × 醫療保單 8 大盲點 — 退休唔後悔｜香港退休規劃研究室</title>
-  <script src="https://cdn.tailwindcss.com">
-    function recalcOp() {
-      const v = Number(document.getElementById("opVisits").value);
-      const mkt = v * 600;
-      const save = Math.max(0, Math.round(mkt * 0.5 - 198.2));
-      document.getElementById("opVal").textContent = `${v} 次 / 年`;
-      document.getElementById("opMarket").textContent = `HK$${mkt.toLocaleString()}`;
-      document.getElementById("opSave").textContent = `約 HK$${save.toLocaleString()}`;
-    }
-    recalcOp();
-  </script>
+  <title>工具包 1｜強積金全自由行 × 醫療保單 8 大盲點 — 退休唔後悔｜香港退休規劃研究室</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html { scroll-behavior: smooth; }
     body { background: #050E1D; color: #F8FAFC; }
@@ -41,12 +31,12 @@
 
       <!-- 12.21 強積金 全自由行 同一行 -->
       <h1 class="text-[26px] sm:text-[28px] font-black leading-[1.28] tracking-tight text-white">
-        <span>12.21 強積金</span>
+        <span>強積金</span>
         <span class="bg-[#FACC15] text-[#08162B] px-2 py-0.5 ml-1 inline-block rounded-sm">全自由行</span><br />
         <span class="text-slate-100 mt-1 inline-block">× 醫療保單 8 大盲點</span>
       </h1>
       <p class="text-sm text-slate-300 mt-3.5 leading-relaxed">
-        整合香港積金局 2026 年 12 月 21 日全自由行首階段新制，及
+        整合香港積金局強積金全自由行首階段新制，及
         <a href="https://www.wtwco.com/en-hk/news/2025/11/double-digit-medical-cost-increases-projected-to-persisit-into-2026-and-beyond-in-asia-pacific" target="_blank" rel="noopener" class="text-[#FACC15] underline underline-offset-4 font-bold">WTW 2026 調查</a>
         醫療通脹數據。一路向下拉、直接點選核對！
       </p>
@@ -170,27 +160,59 @@
       </div>
     </section>
 
-    <!-- 3B. EVERYDAY OUTPATIENT SAVINGS WIDGET (#08) -->
-    <section class="px-6 pt-7 pb-7 border-b border-slate-800">
-      <div class="text-xs font-black tracking-widest text-[#FACC15] mb-1.5">02B · 日常門診慳錢折算（醫療卡 vs 自費）</div>
-      <h2 class="text-lg font-black text-white mb-1">洗牙、物理治療、中醫睇幾次先回本？</h2>
-      <p class="text-xs text-slate-300 mb-4">拉動你每年自費或公司團保唔包嘅門診次數，即時對比 1,200+ 醫療折扣網絡（年費約 HK$198.2）估計慳返幾多：</p>
-      <div class="bg-[#0B2545]/80 border border-slate-700 rounded-2xl p-4 space-y-3">
+    <!-- 3B. EVERYDAY OUTPATIENT SAVINGS WIDGET (#08 REBUILT) -->
+    <section id="outpatientCalc" class="px-6 pt-7 pb-7 border-b border-slate-800">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <div class="text-xs font-black tracking-widest text-[#FACC15]">02B · 日常門診開支 vs 半價醫療網絡折算</div>
+        <span id="opBreakeven" class="text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2 py-0.5 rounded-full shrink-0">睇 1 次即回本</span>
+      </div>
+      <h2 class="text-lg font-black text-white mb-1">普通科、中醫、物理治療、洗牙一年慳幾多？</h2>
+      <p class="text-xs text-slate-300 mb-4 leading-relaxed">好多香港人無公司門診保障，或者公司醫療卡唔包洗牙、物理治療同中醫。拉動以下兩條滑桿，即時對比「自費市價」vs「1,200+ 半價醫療網絡（年費約 HK$198.2）」：</p>
+      <div class="bg-[#0B2545]/85 border border-slate-700 rounded-2xl p-4 space-y-4">
         <div>
-          <div class="flex justify-between text-xs font-bold mb-1"><span>每年洗牙／普通科／中醫／物理治療總次數</span><span id="opVal" class="text-[#FACC15] font-black">6 次 / 年</span></div>
-          <input id="opVisits" type="range" min="1" max="20" step="1" value="6" oninput="recalcOp()" class="w-full accent-[#FACC15]" />
-        </div>
-        <div class="grid grid-cols-2 gap-2.5 text-center">
-          <div class="rounded-xl bg-slate-900/90 p-3 border border-slate-700">
-            <div class="text-[11px] text-slate-400">一般市價自費約</div>
-            <div id="opMarket" class="text-base font-black text-rose-400 mt-0.5">HK$3,600</div>
+          <div class="flex justify-between items-baseline text-xs font-bold mb-1">
+            <span>🩺 普通科／中醫／專科門診（平均 HK$450／次）</span>
+            <span id="opGpVal" class="text-[#FACC15] font-black shrink-0 ml-2">4 次 / 年</span>
           </div>
-          <div class="rounded-xl bg-emerald-950/60 p-3 border border-emerald-500/40">
-            <div class="text-[11px] text-emerald-300">半價網絡估計年慳</div>
-            <div id="opSave" class="text-base font-black text-emerald-400 mt-0.5">約 HK$1,602</div>
+          <input id="opGp" type="range" min="0" max="16" step="1" value="4" oninput="recalcOp()" class="w-full accent-[#FACC15]" />
+        </div>
+        <div>
+          <div class="flex justify-between items-baseline text-xs font-bold mb-1">
+            <span>🦷 洗牙／物理治療／脊醫／體檢（平均 HK$800／次）</span>
+            <span id="opSpecVal" class="text-[#FACC15] font-black shrink-0 ml-2">2 次 / 年</span>
+          </div>
+          <input id="opSpec" type="range" min="0" max="12" step="1" value="2" oninput="recalcOp()" class="w-full accent-[#FACC15]" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center pt-1">
+          <div class="rounded-xl bg-slate-900/90 p-2.5 border border-slate-700">
+            <div class="text-[10px] text-slate-400">一般市價自費</div>
+            <div id="opMarket" class="text-sm font-black text-rose-400 mt-0.5">HK$3,400</div>
+          </div>
+          <div class="rounded-xl bg-slate-900/90 p-2.5 border border-slate-700">
+            <div class="text-[10px] text-slate-400">半價網絡連年費</div>
+            <div id="opNet" class="text-sm font-black text-sky-300 mt-0.5">HK$1,898</div>
+          </div>
+          <div class="rounded-xl bg-emerald-950/70 p-2.5 border border-emerald-500/50">
+            <div class="text-[10px] text-emerald-300">估計一年實慳</div>
+            <div id="opSave" class="text-sm font-black text-emerald-400 mt-0.5">HK$1,502</div>
           </div>
         </div>
-        <div class="text-[11px] text-slate-400">按每次平均 HK$600 診金／療程、最高半價折扣扣除約 HK$198.2 年費估算（實際折扣視乎診所項目）。</div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-[10px] text-slate-400">
+            <span>網絡開支佔比</span>
+            <span id="opPct" class="text-emerald-300 font-bold">節省約 44%</span>
+          </div>
+          <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="opBar" class="h-full bg-gradient-to-r from-emerald-400 to-[#FACC15] transition-all duration-200" style="width:44%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <div class="text-[10px] text-slate-400 leading-snug">按最高半價折扣扣除 HK$198.2 年費估算，實際收費視乎各診所項目。</div>
+          <a id="opWaBtn" onclick="logEvent('click_outpatient_wa')" href="https://wa.me/85293403970?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E7%9D%87%E4%B8%8B%201%2C200%2B%20%E9%86%AB%E7%99%82%E6%8A%98%E6%89%A3%E7%B6%B2%E7%B5%A1%E8%A8%BA%E6%89%80%E5%90%8D%E5%96%AE" target="_blank" rel="noopener" class="shrink-0 text-[11px] font-black bg-[#FACC15] text-[#08162B] px-3 py-1.5 rounded-full">查診所名單 →</a>
+        </div>
       </div>
     </section>
 
@@ -370,6 +392,27 @@
       if (done === 12) logEvent("audit_complete", `${label}:${warns}`);
     }
     render();
+
+    function recalcOp() {
+      const gp = Number(document.getElementById("opGp").value);
+      const sp = Number(document.getElementById("opSpec").value);
+      const mkt = gp * 450 + sp * 800;
+      const fee = 198.2;
+      const net = mkt > 0 ? Math.round(mkt * 0.5 + fee) : 0;
+      const save = Math.max(0, mkt - net);
+      const pct = mkt > 0 ? Math.round((save / mkt) * 100) : 0;
+      document.getElementById("opGpVal").textContent = `${gp} 次 / 年`;
+      document.getElementById("opSpecVal").textContent = `${sp} 次 / 年`;
+      document.getElementById("opMarket").textContent = `HK$${mkt.toLocaleString()}`;
+      document.getElementById("opNet").textContent = `HK$${net.toLocaleString()}`;
+      document.getElementById("opSave").textContent = `HK$${save.toLocaleString()}`;
+      document.getElementById("opPct").textContent = save > 0 ? `節省約 ${pct}%` : "未計入任何門診";
+      document.getElementById("opBar").style.width = `${Math.min(100, pct)}%`;
+      document.getElementById("opBreakeven").textContent = save > 0 ? "睇 1 次即回本" : "請拉動滑桿";
+      const opMsg = `你好，我喺「退休唔後悔」工具包 1 計過日常門診折算（普通科/中醫 ${gp} 次 ＋ 洗牙/物理治療 ${sp} 次，估計年慳 HK$${save.toLocaleString()}），想睇下 1,200+ 半價醫療網絡診所名單。`;
+      document.getElementById("opWaBtn").href = `https://wa.me/85293403970?text=${encodeURIComponent(opMsg)}`;
+    }
+    recalcOp();
   </script>
 </body>
 </html>
