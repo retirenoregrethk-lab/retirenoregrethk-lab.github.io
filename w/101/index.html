@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="refresh" content="2;url=https://wa.me/85293403970?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%85%8D%E8%B2%BB%E9%A0%98%E5%8F%96%E3%80%8C%E7%BA%8C%E4%BF%9D%E5%83%B9%E3%80%8D%E5%B0%8D%E6%87%89%E5%98%85%E4%BA%92%E5%8B%95%E5%B7%A5%E5%85%B7%E5%8C%85%EF%BC%88%E4%BE%86%E6%BA%90%EF%BC%9A1-01%EF%BC%89">
+<title>正在開啟 WhatsApp｜退休唔後悔</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F4F8FB;color:#0B2545;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC",sans-serif;text-align:center;padding:24px}
+  .card{background:#fff;border-radius:16px;padding:28px 24px;max-width:360px;width:100%;box-shadow:0 8px 24px rgba(11,37,69,.08)}
+  h1{font-size:18px;margin:0 0 8px}
+  p{font-size:14px;color:#475569;margin:0 0 18px}
+  a{display:inline-block;background:#0B2545;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>正在開啟 WhatsApp｜退休唔後悔</h1>
+  <p>正在為你開啟連結，如果未有自動跳轉，請撳以下按鈕。</p>
+  <a id="go" href="https://wa.me/85293403970?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%85%8D%E8%B2%BB%E9%A0%98%E5%8F%96%E3%80%8C%E7%BA%8C%E4%BF%9D%E5%83%B9%E3%80%8D%E5%B0%8D%E6%87%89%E5%98%85%E4%BA%92%E5%8B%95%E5%B7%A5%E5%85%B7%E5%8C%85%EF%BC%88%E4%BE%86%E6%BA%90%EF%BC%9A1-01%EF%BC%89">立即開啟 WhatsApp</a>
+</div>
+<script>
+(function(){
+  var target = "https://wa.me/85293403970?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%85%8D%E8%B2%BB%E9%A0%98%E5%8F%96%E3%80%8C%E7%BA%8C%E4%BF%9D%E5%83%B9%E3%80%8D%E5%B0%8D%E6%87%89%E5%98%85%E4%BA%92%E5%8B%95%E5%B7%A5%E5%85%B7%E5%8C%85%EF%BC%88%E4%BE%86%E6%BA%90%EF%BC%9A1-01%EF%BC%89";
+  var payload = {"toolkit": "TK1_MPF_Policy", "src": "fb_shortlink", "post": "1-01", "user": "", "action": "shortlink_wa", "detail": "續保價"};
+  payload.ts = new Date().toISOString();
+      var dest = target;
+  var btn = document.getElementById('go');
+  if (btn) btn.href = dest;
+  try {
+    var data = JSON.stringify(payload);
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon('https://script.google.com/macros/s/AKfycbz2eceJCexJL9DgVKf2bGlhs-aO_zsOq0h_cv8GTZQWXHYmhCCSs9MBGGKNRQnj4I4rRA/exec', data);
+    } else {
+      fetch('https://script.google.com/macros/s/AKfycbz2eceJCexJL9DgVKf2bGlhs-aO_zsOq0h_cv8GTZQWXHYmhCCSs9MBGGKNRQnj4I4rRA/exec', {method:'POST', mode:'no-cors', keepalive:true, body:data});
+    }
+  } catch (e) {}
+  setTimeout(function(){ window.location.replace(dest); }, 150);
+})();
+</script>
+</body>
+</html>
